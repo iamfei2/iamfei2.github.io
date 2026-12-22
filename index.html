@@ -1,92 +1,36 @@
 <!doctype html>
 <html lang="zh-CN">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>iamfei2 — 个人主页</title>
-<meta name="description" content="iamfei2 的个人项目集，收录 Web 应用、Java 管理系统和 C++ 游戏。">
-<style>
-  * { box-sizing: border-box }
-  body { margin: auto; padding: 0 6%; max-width: 1220px; background: #faf9f5; color: #182022; font: 16px/1.6 system-ui,sans-serif }
-  a { color: inherit; text-decoration: none }
-  a:hover, a:focus-visible { color: #234ee0 }
-  header,footer,h2,.hero { display: flex; align-items: center; justify-content: space-between }
-  header { height: 82px; border-bottom: 1px solid #cfd2cd }
-  header b { font: bold 21px monospace; letter-spacing: -1px }
-  header b::before { content: ''; display: inline-block; width: 13px; height: 13px; background: #234ee0; margin-right: 10px; border-radius: 50% }
-  nav { display: flex; gap: 28px; font-size: 14px }
-  .hero { padding: 44px 0 52px; gap: 20px }
-  h1 { font: normal clamp(72px,10vw,135px)/1 Georgia,serif; letter-spacing: -.065em; margin: 14px 0 24px }
-  h1 span, .arrow { color: #234ee0 }
-  p { max-width: 25em; margin: 0; color: #485257; line-height: 1.95 }
-  canvas { width: 48%; aspect-ratio: 5/4 }
-  h2 { font-size: 20px; margin: 0; padding-bottom: 15px; border-bottom: 1px solid #182022 }
-  h2 a,footer { font-size: 14px; font-weight: normal }
-  .project { display: grid; grid-template-columns: 32% 1fr 18% 25px; align-items: center; gap: 10px; padding: 24px 0; border-bottom: 1px solid #d4d6d2 }
-  .project b { font-size: clamp(18px,2.2vw,26px); letter-spacing: -.035em; font-weight: 550 }
-  .project span { color: #535e63; font-size: 15px }
-  code { font-size: 14px }
-  .arrow { text-align: right; font-size: 21px; transition: transform .2s }
-  .project:hover .arrow { transform: translate(3px,-3px) }
-  footer { padding: 36px 0; color: #596366 }
-  @media(max-width: 720px) {
-    header { height: 64px }
-    .hero { flex-direction: column; align-items: start; padding: 40px 0 28px; gap: 4px }
-    canvas { width: 100%; height: 220px }
-    .project { grid-template-columns: 1fr auto 24px; gap: 4px 12px; padding: 17px 0 }
-    .project span { grid-row: 2; grid-column: 1/-1 }
-    code { font-size: 12px }
-  }
-</style>
-<header id="top">
-  <b>iamfei2</b>
-  <nav><a href="#projects">项目</a><a href="https://github.com/iamfei2">GitHub ↗</a></nav>
-</header>
-<main>
-  <section class="hero">
-    <div>
-      你好，我是
-      <h1>iamfei2<span>.</span></h1>
-      <p>我用 Java 和 JavaScript 做 Web 应用，也用 C++ 写过一个贪吃蛇游戏。这里收录了我在学习编程时做的几个项目。</p>
-    </div>
-    <canvas aria-hidden="true" width="1200" height="960"></canvas>
-  </section>
-  <section id="projects">
-    <h2>精选项目<a href="https://github.com/iamfei2?tab=repositories">全部仓库 ↗</a></h2>
-    <a class="project" href="https://github.com/iamfei2/react-mall">
-      <b>react-mall</b><span>React 商城前端</span><code>JavaScript</code><div class="arrow">↗</div>
-    </a>
-    <a class="project" href="https://github.com/iamfei2/studentInfoManage">
-      <b>studentInfoManage</b><span>学生信息管理系统</span><code>Java</code><div class="arrow">↗</div>
-    </a>
-    <a class="project" href="https://github.com/iamfei2/Greedy-snake">
-      <b>Greedy-snake</b><span>贪吃蛇游戏</span><code>C++</code><div class="arrow">↗</div>
-    </a>
-    <a class="project" href="https://github.com/iamfei2/PT_Web">
-      <b>PT_Web</b><span>大三下学期课程实训</span><code>Java</code><div class="arrow">↗</div>
-    </a>
-  </section>
-</main>
-<footer><a href="https://github.com/iamfei2">@iamfei2</a><a href="#top">回到顶部 ↑</a></footer>
-<script>
-  const canvas = document.querySelector('canvas');
-  const pen = canvas.getContext('2d');
-  function draw() {
-    const ratio = canvas.clientWidth / canvas.clientHeight;
-    canvas.width = Math.round(960 * ratio);
-    pen.translate(canvas.width / 2, 480);
-    pen.scale(Math.min(1, ratio / 1.25), 1);
-    pen.rotate(-0.43);
-    pen.lineWidth = 2.5;
-    pen.strokeStyle = '#234ee0';
-    for (let i = 0; i < 84; i++) {
-      const t = i / 83;
-      pen.beginPath();
-      pen.ellipse((t - .5) * 560, 85 * Math.sin(2 * Math.PI * t),
-        318, 162, Math.PI * t + .25, 0, 2 * Math.PI);
-      pen.stroke();
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>个人主页</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      background: #faf9f6;
+      color: #182a3d;
+      text-align: center;
     }
-  }
-  draw();
-  window.addEventListener('resize', draw);
-</script>
+    h1 {
+      margin: 0 0 1em;
+      font: 500 clamp(19px, 6vw, 36px)/1.6 "Songti SC", "SimSun", serif;
+    }
+    a {
+      color: #245990;
+      font: clamp(16px, 4vw, 20px)/1.6 system-ui, sans-serif;
+      text-underline-offset: 5px;
+    }
+    a:hover, a:focus-visible { color: #102e56; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>我是浙江大学的研一学生。</h1>
+    <a href="mailto:tlong@zju.edu.cn">tlong@zju.edu.cn</a>
+  </main>
+</body>
 </html>
